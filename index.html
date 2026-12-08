@@ -97,6 +97,26 @@
     pointer-events: none; z-index: 99;
   }
   .toast.show { opacity: 1; }
+  .modal-mask {
+    position: fixed; left: 0; top: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,.5);
+    display: none; align-items: center; justify-content: center;
+    z-index: 100;
+  }
+  .modal-mask.show { display: flex; }
+  .modal {
+    background: #fff; border-radius: 16px; padding: 24px 20px 18px;
+    width: 84%; max-width: 340px; text-align: center;
+    box-shadow: 0 10px 40px rgba(0,0,0,.22);
+  }
+  .modal-title { font-size: 17px; font-weight: 700; color: #16213e; margin-bottom: 14px; }
+  .modal-text { font-size: 15px; color: #444; line-height: 1.8; margin-bottom: 22px; }
+  .modal-text b { color: #d4380d; }
+  .modal-btns { display: flex; gap: 10px; }
+  .modal-btn { flex: 1; padding: 12px 0; border: none; border-radius: 10px; font-size: 15px; font-weight: 600; cursor: pointer; }
+  .modal-btn.cancel { background: #f0f1f4; color: #666; }
+  .modal-btn.ok { background: #2f6bff; color: #fff; }
+  .modal-btn:active { opacity: .85; }
 </style>
 </head>
 <body>
@@ -149,6 +169,17 @@
 </div>
 
 <div class="toast" id="toast"></div>
+
+<div class="modal-mask" id="appleModal">
+  <div class="modal">
+    <div class="modal-title">温馨提示</div>
+    <div class="modal-text">苹果地图中该地点会显示为<br><b>「东西大道196号」</b><br>即本卡口地址 <b>「卡口东路38号」</b>，是同一个位置。</div>
+    <div class="modal-btns">
+      <button class="modal-btn cancel" id="appleCancel">取消</button>
+      <button class="modal-btn ok" id="appleGo">知道了，继续导航</button>
+    </div>
+  </div>
+</div>
 
 <script>
 (function () {
@@ -230,9 +261,27 @@
   var btns = document.querySelectorAll(".btn[data-nav]");
   for (var i = 0; i < btns.length; i++) {
     btns[i].addEventListener("click", function () {
-      openNav(this.getAttribute("data-nav"));
+      var kind = this.getAttribute("data-nav");
+      if (kind === "apple") {
+        document.getElementById("appleModal").classList.add("show");
+      } else {
+        openNav(kind);
+      }
     });
   }
+
+  // 苹果地图温馨提示弹窗
+  var appleModal = document.getElementById("appleModal");
+  document.getElementById("appleGo").addEventListener("click", function () {
+    appleModal.classList.remove("show");
+    openNav("apple");
+  });
+  document.getElementById("appleCancel").addEventListener("click", function () {
+    appleModal.classList.remove("show");
+  });
+  appleModal.addEventListener("click", function (e) {
+    if (e.target === appleModal) appleModal.classList.remove("show");
+  });
 
   var toast = document.getElementById("toast");
   var toastTimer = null;
