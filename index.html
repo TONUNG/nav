@@ -176,10 +176,10 @@
         "&mode=car&policy=1&coordinate=gaode&src=" + SRC + "&callnative=1"
     },
     baidu: {
-      scheme: "baidumap://map/navi?location=" + BD_LAT + "," + BD_LNG +
-        "&query=" + e(NAME) + "&coord_type=bd09ll&src=" + SRC,
-      web: "https://api.map.baidu.com/direction?destination=latlng:" + BD_LAT + "," + BD_LNG +
-        "|name:" + e(NAME) + "&coord_type=bd09ll&mode=driving&src=" + SRC
+      scheme: "baidumap://map/direction?destination=name:" + e(NAME) + "|latlng:" + BD_LAT + "," + BD_LNG +
+        "&mode=driving&src=" + SRC,
+      web: "https://api.map.baidu.com/marker?location=" + BD_LAT + "," + BD_LNG +
+        "&title=" + e(NAME) + "&content=" + e(ADDR) + "&output=html&src=" + SRC
     },
     tencent: {
       scheme: "qqmap://map/routeplan?type=drive&to=" + e(NAME) +
